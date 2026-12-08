@@ -10854,6 +10854,21 @@ button.uk-bgremove-frame:disabled { cursor: default; }
   transition: opacity 0.5s ease;
 }
 .emh-stage-card img.is-active { opacity: 1; }
+/* The hero player is a made-up sample, so say so on screen. */
+.emh-stage-sample {
+  position: absolute;
+  left: 7%;
+  top: calc(4% + 41% * 7 / 5 * (640 / 470) + 2.5cqw);
+  z-index: 3;
+  padding: 0.6cqw 1.8cqw;
+  border-radius: 999px;
+  background: rgba(22, 19, 15, 0.78);
+  color: #fff;
+  font-size: max(10px, 1.9cqw);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transform: rotate(-6deg);
+}
 .emh-stage-card::after {
   /* foil sheen */
   content: '';

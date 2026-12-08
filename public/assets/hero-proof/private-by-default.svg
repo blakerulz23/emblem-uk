@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Private by default</title>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" stroke="#D9D4CC" stroke-width="3"/>
+  <path d="M24 29V23.5C24 19.1 27.6 15.5 32 15.5C36.4 15.5 40 19.1 40 23.5V29" stroke="#F36A2D" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="18.5" y="29" width="27" height="20" rx="4.5" fill="#111111"/>
+  <circle cx="32" cy="37.5" r="2.75" fill="#FFF9F1"/>
+  <path d="M32 39.5V43" stroke="#FFF9F1" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
