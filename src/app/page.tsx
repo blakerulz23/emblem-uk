@@ -4,7 +4,7 @@ import PlayerMomentSection from '@/components/PlayerMomentSection';
 import Icon from '@/components/builder/emblem/Icon';
 import HeroStage from '@/components/marketing/HeroStage';
 import JsonLd from '@/components/marketing/JsonLd';
-import { PAGE_DESCRIPTIONS, pageOpenGraph, PRICES } from '@/lib/marketing/site';
+import { CHRISTMAS_ORDER_BY, PAGE_DESCRIPTIONS, pageOpenGraph, PRICES } from '@/lib/marketing/site';
 import { organizationJsonLd, personalisedCardProductJsonLd } from '@/lib/marketing/structured-data';
 
 // Homepage layout follows the shorter Canadian page (buy action and price
@@ -38,7 +38,7 @@ const tiers = [
     who: 'Two to nine cards in one order.',
     price: `From ${PRICES.multi}`,
     priceSuffix: 'per card',
-    points: ['Everything in a single card', 'One order for several players', 'Each profile linked with that child’s family'],
+    points: ['Everything in a single card', 'One order for several players', 'Buying the cards does not make you each child’s guardian: each profile is linked with that child’s family'],
     cta: 'Build a set',
     href: '/builder?mode=set',
   },
@@ -85,7 +85,7 @@ export default function Home() {
               Their season brought to life.
             </h1>
             <p className="emh-home-hero-desc">
-              Make your own football card in minutes. Your young footballer on a premium personalised card. A phone tap opens their private profile for season memories and achievements.
+              Make your own football card from their photo, name and number. Tap it with a phone and their private profile opens: goals, photos and awards, all season.
             </p>
           </div>
 
@@ -95,15 +95,17 @@ export default function Home() {
 
           <div className="emh-home-hero-actions">
             <Link className="emh-btn emh-btn-primary emh-home-hero-cta" href="/builder?mode=single" data-track="hero_build">
-              Build My Card
+              Make their card
               <span aria-hidden="true" className="emh-hero-cta-icon">
                 <Icon name="chevR" size={18} />
               </span>
             </Link>
-            <p className="emh-home-hero-price">{PRICES.single} · Private digital profile included</p>
-            <p className="emh-home-hero-delivery">Free UK delivery.</p>
+            <p className="emh-home-hero-price">{PRICES.single} · See the finished card before you pay</p>
+            <p className="emh-home-hero-delivery">
+              Free UK delivery.{CHRISTMAS_ORDER_BY && <> Order by {CHRISTMAS_ORDER_BY} for Christmas.</>}
+            </p>
             <Link className="emh-hero-demo emh-home-hero-demo" href="/os/demo" data-track="hero_try_app">
-              Explore the app
+              See a player’s season
               <Icon name="chevR" size={14} />
             </Link>
           </div>
@@ -123,8 +125,8 @@ export default function Home() {
                 Premium trading card
               </div>
               <div className="emh-hero-proof-item">
-                <img className="emh-hero-proof-icon" src="/assets/hero-proof/built-in-nfc.svg" width={44} height={44} alt="" aria-hidden="true" />
-                Built-in NFC
+                <img className="emh-hero-proof-icon" src="/assets/hero-proof/private-by-default.svg" width={44} height={44} alt="" aria-hidden="true" />
+                Private by default
               </div>
               <div className="emh-hero-proof-item">
                 <img className="emh-hero-proof-icon" src="/assets/hero-proof/printed-in-uk.svg" width={44} height={44} alt="" aria-hidden="true" />
@@ -137,10 +139,25 @@ export default function Home() {
 
       <PlayerMomentSection ctaTrack="home_moment_build" />
 
+      <section id="trust" className="emh-section emh-trust" aria-labelledby="emh-trust-heading">
+        <p className="emh-eyebrow">Trust and safeguarding</p>
+        <h2 id="emh-trust-heading">Built around young players’ privacy.</h2>
+        <div className="emh-trust-grid">
+          {trustItems.map((item) => (
+            <div key={item.title} className="emh-trust-item">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))}
+        </div>
+        <Link className="emh-text-link" href="/trust-and-safeguarding" data-track="trust_more">
+          How we protect players <Icon name="chevR" size={14} />
+        </Link>
+      </section>
       <section id="pricing" className="emh-section emh-pricing">
         <p className="emh-eyebrow">Pricing</p>
         <h2>Choose how you want to collect.</h2>
-        <p>One custom football card, a set for brothers and sisters, or the whole squad. Design every card in our football card maker. Buying the cards does not make you each child’s guardian: for a set, Emblem arranges with each family how their child’s profile is linked.</p>
+        <p>One custom football card, a set for brothers and sisters, or the whole squad. Design every card in our football card maker.</p>
         <div className="emh-tier-grid">
           {tiers.map((tier) => (
             <article key={tier.name} className={tier.featured ? 'emh-tier-featured' : ''}>
@@ -169,20 +186,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="trust" className="emh-section emh-trust" aria-labelledby="emh-trust-heading">
-        <p className="emh-eyebrow">Trust and safeguarding</p>
-        <h2 id="emh-trust-heading">Built around young players’ privacy.</h2>
-        <div className="emh-trust-grid">
-          {trustItems.map((item) => (
-            <div key={item.title} className="emh-trust-item">
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </div>
-          ))}
+      <section className="emh-final-cta" aria-labelledby="emh-closing-heading">
+        <h2 id="emh-closing-heading">Their name. Their number. Their season.</h2>
+        <p>A card they can hold, and a private profile that keeps every moment from this season.</p>
+        <div className="emh-actions">
+          <Link className="emh-btn emh-btn-primary" href="/builder?mode=single" data-track="home_final_build">
+            Make their card <Icon name="chevR" size={16} />
+          </Link>
         </div>
-        <Link className="emh-text-link" href="/trust-and-safeguarding" data-track="trust_more">
-          How we protect players <Icon name="chevR" size={14} />
-        </Link>
+        <p className="emh-final-note">
+          {PRICES.single} · Free UK delivery{CHRISTMAS_ORDER_BY && <> · Order by {CHRISTMAS_ORDER_BY} for Christmas</>}
+        </p>
       </section>
     </main>
   );

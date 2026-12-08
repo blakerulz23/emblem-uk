@@ -132,6 +132,8 @@ export default function HeroStage() {
           })}
         </div>
 
+        <span className="emh-stage-sample">Sample card</span>
+
         <svg className="emh-stage-nfc" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
           <path d="M14 18a17 17 0 0 1 0 24" />
           <path d="M24 10a29 29 0 0 1 0 40" />
